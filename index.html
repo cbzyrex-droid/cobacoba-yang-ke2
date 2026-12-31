@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our New Beginning | 2027</title>
+  <meta name="theme-color" content="#351522">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Great+Vibes&family=Satisfy&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+  <div class="music-control">
+    <button id="musicButton" onclick="toggleMusic()">♫ Musik: OFF</button>
+  </div>
+
+  <audio id="backgroundMusic" loop>
+    <source src="audio/music.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- HALAMAN LOGIN -->
+  <section class="screen active" id="loginScreen">
+    <div class="stars"></div>
+    <div class="login-card">
+      <div class="moon">☾</div>
+      <p class="eyebrow">A LITTLE SURPRISE FOR YOU</p>
+      <h1>A fresh start for us<br>my dear</h1>
+      <p class="subtitle">Sebuah cerita kecil untuk menyambut tahun yang baru.</p>
+
+<input type="text" id="senderName" value="Ridwan" readonly>
+      <input id="receiverName" type="text" placeholder="Nama penerima">
+
+      <button class="main-button" onclick="startStory()">Buka Cerita ✨</button>
+      <p class="tiny-text">Made with love ♡</p>
+    </div>
+  </section>
+
+  <!-- ADEGAN KOREK API -->
+  <section class="screen" id="matchScreen">
+    <div class="stars"></div>
+    <div class="scene-content">
+      <p class="eyebrow">CHAPTER 01</p>
+      <h2>Sebuah Cahaya Kecil</h2>
+      <p>Malam ini, ada sesuatu yang ingin kita nyalakan bersama.</p>
+
+      <div class="match-scene">
+        <div class="match-stick" id="matchStick">
+          <div class="match-head"></div>
+        </div>
+        <div class="match-glow" id="matchGlow"></div>
+      </div>
+
+      <button class="main-button" id="matchButton" onclick="lightMatch()">
+        Nyalakan Korek ✨
+      </button>
+      <p class="tiny-text" id="matchCaption">Sentuh tombol untuk memulai.</p>
+    </div>
+  </section>
+
+  <!-- ADEGAN MERCON KARTUN -->
+  <section class="screen" id="rocketScreen">
+    <div class="stars"></div>
+    <div class="scene-content">
+      <p class="eyebrow">CHAPTER 02</p>
+      <h2>Look at the Sky!</h2>
+      <p>Cahaya kecil itu membawa harapan menuju langit.</p>
+
+      <div class="rocket-scene">
+        <div class="rocket" id="rocket">🚀</div>
+        <div class="rocket-trail" id="rocketTrail"></div>
+      </div>
+
+      <div class="midnight-countdown">
+  <p>COUNTDOWN TO MIDNIGHT</p>
+  <div id="countdownClock">00 : 00 : 00</div>
+  <span id="countdownStatus">Menunggu tengah malam...</span>
+</div>
+
+      <button class="main-button" id="launchButton" onclick="launchRocket()">
+        Luncurkan Cahaya 🚀
+      </button>
+      <p class="tiny-text" id="rocketCaption">Siap melihat kejutan berikutnya?</p>
+    </div>
+    <div class="city">
+      <span>▥</span><span>▤</span><span>▥</span><span>▦</span><span>▤</span><span>▥</span>
+    </div>
+  </section>
+
+  <!-- ADEGAN KEMBANG API DAN TAHUN BARU -->
+  <section class="screen" id="newYearScreen">
+    <div class="stars"></div>
+    <div id="fireworkLayer"></div>
+
+    <div class="scene-content year-content">
+      <p class="eyebrow">A NEW CHAPTER BEGINS</p>
+      <h2 id="yearGreeting">Happy New Year!</h2>
+
+      <div class="year-change">
+        <span id="oldYear">2026</span>
+        <span class="year-arrow">→</span>
+        <span id="newYear">2027</span>
+      </div>
+
+      <p id="newYearMessage">
+        Semoga tahun ini membawa banyak kebahagiaan dan harapan baru.
+      </p>
+
+      <button class="main-button hidden" id="flowerButton" onclick="showScreen('flowerScreen')">
+        Lanjut ke Kejutan 🌸
+      </button>
+    </div>
+  </section>
+
+  <!-- ADEGAN BUNGA -->
+  <section class="screen" id="flowerScreen">
+  <div class="flower-night-glow"></div>
+  <div class="flower-moon"></div>
+
+  <div class="flower-garden">
+    <p class="eyebrow">A LITTLE BEAUTY FOR YOU</p>
+    <h2>SO MUCH BEAUTY IN YOU</h2>
+    <p>Satu bunga kecil untuk seseorang yang istimewa.</p>
+
+    <svg class="glowing-flower" viewBox="0 0 600 550"
+         xmlns="http://www.w3.org/2000/svg">
+
+      <defs>
+        <radialGradient id="petalColor">
+          <stop offset="0%" stop-color="#ffb0df"/>
+          <stop offset="55%" stop-color="#ed399d"/>
+          <stop offset="100%" stop-color="#8e145e"/>
+        </radialGradient>
+
+        <radialGradient id="flowerCore">
+          <stop offset="0%" stop-color="#fff5bc"/>
+          <stop offset="45%" stop-color="#ffb0df"/>
+          <stop offset="100%" stop-color="#d52a86"/>
+        </radialGradient>
+
+        <linearGradient id="stemColor" x1="0" y1="0" x2="1" y2="0">
+          <stop stop-color="#174e43"/>
+          <stop offset="50%" stop-color="#8be7a6"/>
+          <stop offset="100%" stop-color="#174e43"/>
+        </linearGradient>
+
+        <filter id="flowerGlow">
+          <feGaussianBlur stdDeviation="7" result="blur"/>
+          <feMerge>
+            <feMergeNode in="blur"/>
+            <feMergeNode in="SourceGraphic"/>
+          </feMerge>
+        </filter>
+      </defs>
+
+      <!-- BATANG -->
+      <path class="main-stem"
+        d="M300 510 C295 440 305 360 300 270"
+        fill="none" stroke="url(#stemColor)"
+        stroke-width="9" stroke-linecap="round"/>
+
+      <!-- DAUN -->
+      <path class="main-leaf"
+        d="M299 420 Q220 370 205 420 Q245 458 299 420Z"
+        fill="#3caa75"/>
+
+      <path class="main-leaf"
+        d="M302 390 Q375 335 410 380 Q365 425 302 390Z"
+        fill="#58c78c"/>
+
+      <!-- KELopak UTAMA -->
+      <g class="main-petals" filter="url(#flowerGlow)">
+        <path class="big-petal p1"
+          d="M300 285 C220 235 225 130 300 95 C375 130 380 235 300 285Z"/>
+
+        <path class="big-petal p2"
+          d="M300 285 C220 235 225 130 300 95 C375 130 380 235 300 285Z"
+          transform="rotate(60 300 285)"/>
+
+        <path class="big-petal p3"
+          d="M300 285 C220 235 225 130 300 95 C375 130 380 235 300 285Z"
+          transform="rotate(120 300 285)"/>
+
+        <path class="big-petal p4"
+          d="M300 285 C220 235 225 130 300 95 C375 130 380 235 300 285Z"
+          transform="rotate(180 300 285)"/>
+
+        <path class="big-petal p5"
+          d="M300 285 C220 235 225 130 300 95 C375 130 380 235 300 285Z"
+          transform="rotate(240 300 285)"/>
+
+        <path class="big-petal p6"
+          d="M300 285 C220 235 225 130 300 95 C375 130 380 235 300 285Z"
+          transform="rotate(300 300 285)"/>
+      </g>
+
+      <!-- SERAT CAHAYA -->
+      <g class="flower-filaments">
+        <path d="M300 275 Q220 180 170 85"/>
+        <path d="M300 275 Q240 150 235 45"/>
+        <path d="M300 275 Q280 145 285 25"/>
+        <path d="M300 275 Q330 145 355 40"/>
+        <path d="M300 275 Q390 165 430 80"/>
+        <path d="M300 275 Q420 220 465 170"/>
+        <path d="M300 275 Q180 220 130 165"/>
+        <path d="M300 275 Q160 260 95 235"/>
+        <path d="M300 275 Q440 270 510 225"/>
+      </g>
+
+      <!-- PUSAT BUNGA -->
+      <circle class="flower-center-glow"
+        cx="300" cy="275" r="48"/>
+
+      <circle class="flower-center"
+        cx="300" cy="275" r="24"/>
+
+      <!-- BUTIR CAHAYA -->
+      <g class="flower-sparks">
+        <circle cx="170" cy="85" r="4"/>
+        <circle cx="235" cy="45" r="3"/>
+        <circle cx="285" cy="25" r="4"/>
+        <circle cx="355" cy="40" r="3"/>
+        <circle cx="430" cy="80" r="4"/>
+        <circle cx="465" cy="170" r="3"/>
+        <circle cx="130" cy="165" r="3"/>
+        <circle cx="95" cy="235" r="4"/>
+        <circle cx="510" cy="225" r="4"/>
+      </g>
+    </svg>
+
+    <!-- BUNGA KECIL -->
+    <div class="mini-bloom mini-left">✿</div>
+    <div class="mini-bloom mini-right">✿</div>
+    <div class="mini-bloom mini-bottom">✿</div>
+
+    <button class="main-button"
+      onclick="showScreen('letterIntroScreen')">
+      Buka Pesan 💌
+    </button>
+  </div>
+</section>
+
+  <!-- LETTER FOR YOU: menggantikan halaman pesan lama -->
+  <section class="screen letter-intro-screen" id="letterIntroScreen">
+    <div class="letter-page">
+      <div class="letter-brand">♡ <span>LETTER FOR YOU</span></div>
+      <div class="letter-intro">
+        <p class="letter-eyebrow">A LITTLE SOMETHING, JUST FOR YOU</p>
+        <h1>For 2027</h1>
+        <p class="letter-intro-copy">A letter from my heart to yours.</p>
+        <button class="letter-open-button" id="openButton" type="button">Open your letter <span>♡</span></button>
+        <div class="letter-tiny-note">made with love, for you</div>
+      </div>
+      <div class="letter-footer">By ridwan8814 project</div>
+    </div>
+  </section>
+
+  <section class="screen letter-content-screen" id="letterScene">
+    <div class="letter-page">
+      <div class="letter-paper">
+        <div class="paper-topline"></div><div class="initial">♡</div>
+        <p class="letter-recipient" id="letterRecipient"></p>
+        <div class="letter-words" id="letterContent"></div>
+        <p class="letter-signoff" id="letterSignoff"></p>
+        <div class="heart-wrap" aria-hidden="true"><svg class="heart" viewBox="0 0 180 145"><path d="M90 130 C72 112 16 77 16 43 C16 8 59 1 90 39 C121 1 164 8 164 43 C164 77 108 112 90 130Z"/></svg></div>
+      </div>
+      <div class="letter-actions">
+        <button class="letter-small-button" id="againButton" type="button">Read again ↺</button>
+        <button class="letter-primary-button" id="toAlbumButton" type="button">Open Our Memories ♡</button>
+      </div>
+      <div class="letter-footer">By ridwan8814 project</div>
+    </div>
+  </section>
+
+  <section class="screen letter-album-screen" id="albumScene">
+    <div class="letter-page">
+      <header class="album-heading">
+        <p class="letter-eyebrow">A LITTLE JOURNEY THROUGH US</p><h2>Our Memories</h2>
+        <p class="album-subtitle">Every picture holds a piece of my heart.</p>
+      </header>
+      <div class="album-wrap"><div class="album-book" id="albumBook" aria-live="polite"><div class="album-page" id="albumPage">
+        <div class="page-top"><span>OUR STORY</span><span id="pageNumber">01 / 04</span></div>
+        <h3 class="year-title" id="yearTitle">2024</h3><p class="year-caption" id="yearCaption">Where it began ♡</p>
+        <div class="photo-grid" id="photoGrid"></div><p class="page-footer" id="pageFooter"></p>
+      </div></div></div>
+      <div class="album-controls"><button class="letter-small-button" id="prevPage" type="button" disabled>← Previous</button><span class="page-dots" id="pageDots"></span><button class="letter-small-button" id="nextPage" type="button">Next →</button></div>
+      <p class="swipe-hint">You can also swipe left or right ♡</p>
+      <button class="letter-text-button" id="backToLetter" type="button">← Back to the letter</button>
+      <div class="letter-footer">By ridwan8814 project</div>
+    </div>
+  </section>
+
+  <!-- HALAMAN PENUTUP -->
+  <section class="screen" id="finalScreen">
+    <div class="stars"></div>
+    <div class="final-card">
+      <div class="final-heart">♡</div>
+      <p class="eyebrow">UNTIL THE NEXT STORY</p>
+      <h1>With Love</h1>
+      <p id="finalMessage">Dari seseorang yang ingin melihatmu bahagia.</p>
+      <p>Semoga kita selalu punya cerita indah untuk dikenang.</p>
+      <button class="main-button" onclick="restartStory()">Ulangi Cerita ↻</button>
+    </div>
+  </section>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+
+  <footer class="project-credit">
+    By ridwan8814 project
+</footer>
+</body>
+
+</html>
